@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Dossier — BiblioPulse Command</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="details">
+    <nav class="topbar" id="navbar"></nav>
+    <div class="backend-error-banner" id="backendErrorBanner">
+        Database server is offline on port 3000. Run <code>cd backend &amp;&amp; npm start</code> in VS Code terminal.
+    </div>
+    <div class="toast-banner" id="toastBanner" role="status"></div>
+
+    <main class="page-container">
+        <div class="dossier-top-bar">
+            <a href="catalog.html" class="back-link">← Back to Book Catalog</a>
+            <span class="case-code" id="dossierBookCode">--</span>
+        </div>
+
+        <section class="dossier-hero" id="dossierHero">
+            <div class="empty-state">Loading book record from SQL database...</div>
+        </section>
+
+        <div class="dossier-two-col">
+            <section class="dossier-section">
+                <h2>Update Shelf &amp; Catalog Details</h2>
+                <form class="dossier-form" id="editBookForm">
+                    <div class="dossier-form-row">
+                        <div class="field">
+                            <label for="detailWing">Rack Wing</label>
+                            <select id="detailWing">
+                                <option value="Rack A - Algorithms & CS">Rack A - Algorithms &amp; CS</option>
+                                <option value="Rack B - AI & Data">Rack B - AI &amp; Data</option>
+                                <option value="Rack C - Systems & Cloud">Rack C - Systems &amp; Cloud</option>
+                                <option value="Rack D - Reference & Math">Rack D - Reference &amp; Math</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="detailSlot">Shelf Slot</label>
+                            <input id="detailSlot" type="text" required />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="detailCopies">Total Copies</label>
+                        <input id="detailCopies" type="number" min="1" max="50" required />
+                    </div>
+                    <div class="field">
+                        <label for="detailSynopsis">Synopsis</label>
+                        <textarea id="detailSynopsis" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn-admit">Save SQL Changes</button>
+                </form>
+            </section>
+
+            <section class="dossier-section">
+                <h2>Circulation History</h2>
+                <div class="timeline-list" id="dossierLoanHistory"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

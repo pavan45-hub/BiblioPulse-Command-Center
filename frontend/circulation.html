@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Circulation &amp; Fines — BiblioPulse Command</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="circulation">
+    <nav class="topbar" id="navbar"></nav>
+    <div class="backend-error-banner" id="backendErrorBanner">
+        Database server is offline on port 3000. Run <code>cd backend &amp;&amp; npm start</code> in VS Code terminal.
+    </div>
+    <div class="toast-banner" id="toastBanner" role="status"></div>
+
+    <main class="page-container">
+        <div class="page-header-row">
+            <div>
+                <span class="eyebrow">Loans &amp; Overdue Fine Ledger</span>
+                <h1 id="circulationHeading">Circulation Desk</h1>
+            </div>
+            <div class="filter-pills" id="loanFilterTabs">
+                <button type="button" class="active" data-status="Active">Active</button>
+                <button type="button" data-status="Overdue">Overdue</button>
+                <button type="button" data-status="Returned">Returned</button>
+                <button type="button" data-status="All">All</button>
+            </div>
+        </div>
+
+        <section class="intake-card">
+            <div class="intake-header">
+                <div>
+                    <span class="eyebrow">Issue Book</span>
+                    <h2>Check Out Volume to Campus Member</h2>
+                </div>
+            </div>
+
+            <form class="issue-form" id="issueLoanForm">
+                <div class="field">
+                    <label for="issueBookSelect">Select Available Volume</label>
+                    <select id="issueBookSelect" required></select>
+                </div>
+                <div class="field">
+                    <label for="issueMemberSelect">Select Borrower</label>
+                    <select id="issueMemberSelect" required></select>
+                </div>
+                <div class="field">
+                    <label for="issueDaysSelect">Loan Period</label>
+                    <select id="issueDaysSelect">
+                        <option value="14">14 Days (Standard)</option>
+                        <option value="28">28 Days (Faculty / Research)</option>
+                        <option value="-5">Demo Overdue (-5 Days)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="issueNotesInput">Desk Remarks</label>
+                    <input id="issueNotesInput" type="text" placeholder="Optional note..." />
+                </div>
+                <div class="field-submit">
+                    <button type="submit" class="btn-admit">Issue Book</button>
+                </div>
+            </form>
+        </section>
+
+        <div class="cases-list" id="loansList"></div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

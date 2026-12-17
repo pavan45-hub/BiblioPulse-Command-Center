@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live SQL Inspector — BiblioPulse Command</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="sql">
+    <nav class="topbar" id="navbar"></nav>
+    <div class="backend-error-banner" id="backendErrorBanner">
+        Database server is offline on port 3000. Run <code>cd backend &amp;&amp; npm start</code> in VS Code terminal.
+    </div>
+    <div class="toast-banner" id="toastBanner" role="status"></div>
+
+    <main class="page-container">
+        <div class="page-header-row">
+            <div>
+                <span class="eyebrow">Relational Database Live Workbench</span>
+                <h1>SQL Database Inspector (<code>library.db</code>)</h1>
+            </div>
+        </div>
+
+        <section class="stats-container" id="sqlTableCards"></section>
+
+        <section class="intake-card">
+            <div class="intake-header">
+                <div>
+                    <span class="eyebrow">Read-Only Query Runner</span>
+                    <h2>Execute Live SQL Query</h2>
+                </div>
+                <div class="preset-row">
+                    <span class="preset-label">Quick Queries:</span>
+                    <button type="button" class="preset-chip sql-preset" data-sql="SELECT id, book_code, title, author, available_copies, total_copies, shelf_slot FROM books ORDER BY id DESC">All Books</button>
+                    <button type="button" class="preset-chip sql-preset" data-sql="SELECT l.loan_code, b.title, m.full_name, l.status, l.fine_amount, l.due_date FROM loans l JOIN books b ON l.book_id = b.id JOIN members m ON l.member_id = m.id ORDER BY l.id DESC">JOIN Loans + Members</button>
+                    <button type="button" class="preset-chip sql-preset" data-sql="SELECT l.loan_code, b.title, m.full_name, l.fine_amount FROM loans l JOIN books b ON l.book_id = b.id JOIN members m ON l.member_id = m.id WHERE l.status = 'Overdue'">Overdue Report</button>
+                    <button type="button" class="preset-chip sql-preset" data-sql="SELECT category, COUNT(*) AS titles, SUM(total_copies) AS total_copies, SUM(available_copies) AS available_copies FROM books GROUP BY category">Group By Category</button>
+                </div>
+            </div>
+
+            <form id="sqlQueryForm" class="dossier-form">
+                <textarea id="sqlQueryInput" class="sql-editor" rows="3">SELECT l.loan_code, b.title, m.full_name, l.status, l.fine_amount, l.due_date FROM loans l JOIN books b ON l.book_id = b.id JOIN members m ON l.member_id = m.id ORDER BY l.id DESC</textarea>
+                <div>
+                    <button type="submit" class="btn-admit" style="width: auto;">▶ Run SQL SELECT</button>
+                </div>
+            </form>
+        </section>
+
+        <section>
+            <div class="queue-header">
+                <div>
+                    <span class="eyebrow">Query Output</span>
+                    <h2 id="sqlResultHeading">Rows</h2>
+                </div>
+            </div>
+            <div class="sql-table-wrap" id="sqlResultsContainer"></div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

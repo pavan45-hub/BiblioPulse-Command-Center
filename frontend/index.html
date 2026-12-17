@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BiblioPulse Command — HTML, CSS &amp; SQL Library System</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="dashboard">
+    <nav class="topbar" id="navbar"></nav>
+    <div class="backend-error-banner" id="backendErrorBanner">
+        Database server is offline on port 3000. Run <code>cd backend &amp;&amp; npm start</code> in VS Code terminal.
+    </div>
+    <div class="toast-banner" id="toastBanner" role="status"></div>
+
+    <header class="command-hero">
+        <div class="command-hero-inner">
+            <div>
+                <span class="hero-badge">
+                    <span class="pulse-dot"></span> HTML5 · CSS3 · Relational SQLite Database
+                </span>
+                <h1 id="heroTitle">BiblioPulse Smart Library &amp; SQL Command</h1>
+                <p class="hero-sub" id="heroSub">
+                    Real-time catalog inventory, ISBN-13 checksum validation, tiered overdue fine automation,
+                    and live relational SQL database inspection.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <button type="button" class="btn-simulate" id="btnSimulate">
+                    ⚡ Simulate Live Checkout
+                </button>
+                <button type="button" class="btn-reset" id="btnResetDemo">
+                    Reset SQL Dataset
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <section class="stats-container">
+            <div class="stat-card tone-teal">
+                <div class="stat-header"><h3>Total Volumes</h3><span class="stat-badge"></span></div>
+                <h2 id="kpiTotalVolumes">--</h2>
+                <p class="stat-subtitle" id="kpiVolumesSub">Loading SQL catalog...</p>
+            </div>
+            <div class="stat-card tone-blue">
+                <div class="stat-header"><h3>Active Checkouts</h3><span class="stat-badge"></span></div>
+                <h2 id="kpiActiveLoans">--</h2>
+                <p class="stat-subtitle" id="kpiMembersSub">Registered campus borrowers</p>
+            </div>
+            <div class="stat-card tone-coral">
+                <div class="stat-header"><h3>Overdue Alerts</h3><span class="stat-badge"></span></div>
+                <h2 id="kpiOverdue">--</h2>
+                <p class="stat-subtitle">Past return deadline</p>
+            </div>
+            <div class="stat-card tone-mint">
+                <div class="stat-header"><h3>Accrued Fines</h3><span class="stat-badge"></span></div>
+                <h2 id="kpiFines">₹0</h2>
+                <p class="stat-subtitle">Tiered daily calculation</p>
+            </div>
+        </section>
+
+        <section class="telemetry-grid">
+            <div class="telemetry-card">
+                <div class="telemetry-head">
+                    <div>
+                        <span class="eyebrow">Live SQL Inventory</span>
+                        <h3>Collection Availability by Subject</h3>
+                    </div>
+                    <span class="capacity-pill" id="availabilitySummary">--</span>
+                </div>
+                <div class="ward-bars" id="categoryBars"></div>
+            </div>
+
+            <div class="telemetry-card telemetry-dark">
+                <div class="telemetry-head">
+                    <div>
+                        <span class="eyebrow light">Built-in SQL &amp; Validation Tools</span>
+                        <h3>Live ISBN-13 &amp; Fine Calculator</h3>
+                    </div>
+                    <a href="sql-inspector.html" class="capacity-pill">Open SQL Inspector →</a>
+                </div>
+
+                <form class="tool-row" id="isbnForm">
+                    <input type="text" id="isbnToolInput" value="9780132350884" placeholder="Enter ISBN-10 or ISBN-13" />
+                    <button type="submit" class="btn-tool">Verify ISBN</button>
+                </form>
+                <div class="tool-output" id="isbnToolOutput" style="display: none;"></div>
+
+                <form class="tool-row" id="fineForm">
+                    <input type="number" id="fineDaysInput" min="0" max="180" value="7" />
+                    <button type="submit" class="btn-tool secondary">Calc Fine (Days)</button>
+                </form>
+                <div class="tool-output" id="fineToolOutput" style="display: none;"></div>
+            </div>
+        </section>
+
+        <section class="intake-card">
+            <div class="intake-header">
+                <div>
+                    <span class="eyebrow">Catalog Acquisition</span>
+                    <h2>Add Volume to SQL Database</h2>
+                </div>
+                <div class="preset-row">
+                    <span class="preset-label">Quick Fill:</span>
+                    <button type="button" class="preset-chip" data-preset="distributed">+ Distributed Systems</button>
+                    <button type="button" class="preset-chip" data-preset="llm">+ LLM Engineering</button>
+                    <button type="button" class="preset-chip" data-preset="compiler">+ Compiler Design</button>
+                </div>
+            </div>
+
+            <form class="intake-form" id="addBookForm">
+                <div class="field field-span-2">
+                    <label for="bookTitle">Book Title</label>
+                    <input id="bookTitle" type="text" placeholder="e.g. Designing Data-Intensive Applications" required />
+                </div>
+                <div class="field">
+                    <label for="bookAuthor">Author(s)</label>
+                    <input id="bookAuthor" type="text" placeholder="e.g. Martin Kleppmann" required />
+                </div>
+                <div class="field">
+                    <label for="bookIsbn">ISBN-13 / ISBN-10</label>
+                    <input id="bookIsbn" type="text" placeholder="9780132350884" />
+                </div>
+                <div class="field">
+                    <label for="bookCategory">Subject Category</label>
+                    <select id="bookCategory">
+                        <option value="Algorithms & CS">Algorithms &amp; CS</option>
+                        <option value="Software Engineering">Software Engineering</option>
+                        <option value="AI & Data Science">AI &amp; Data Science</option>
+                        <option value="Systems & Cloud">Systems &amp; Cloud</option>
+                        <option value="Mathematics & Reference">Mathematics &amp; Reference</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="bookRack">Rack Wing</label>
+                    <select id="bookRack">
+                        <option value="Rack A - Algorithms & CS">Rack A - Algorithms &amp; CS</option>
+                        <option value="Rack B - AI & Data">Rack B - AI &amp; Data</option>
+                        <option value="Rack C - Systems & Cloud">Rack C - Systems &amp; Cloud</option>
+                        <option value="Rack D - Reference & Math">Rack D - Reference &amp; Math</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="bookCopies">Copies</label>
+                    <input id="bookCopies" type="number" min="1" max="50" value="4" />
+                </div>
+                <div class="field">
+                    <label for="bookYear">Year</label>
+                    <input id="bookYear" type="number" min="1950" max="2030" value="2024" />
+                </div>
+                <div class="field field-wide-4">
+                    <label for="bookSynopsis">Technical Synopsis</label>
+                    <input id="bookSynopsis" type="text" placeholder="Short summary of edition and course relevance..." />
+                </div>
+                <div class="field-submit">
+                    <button type="submit" class="btn-admit">Catalog Book</button>
+                </div>
+            </form>
+        </section>
+
+        <section>
+            <div class="queue-header">
+                <div>
+                    <span class="eyebrow">Library Holdings</span>
+                    <h2 id="catalogPreviewHeading">Catalog Preview</h2>
+                </div>
+                <div class="queue-controls-right">
+                    <div class="filter-pills" id="dashboardFilters">
+                        <button type="button" class="active" data-filter="All">All</button>
+                        <button type="button" data-filter="Available">Available</button>
+                        <button type="button" data-filter="Low Stock">Low Stock</button>
+                    </div>
+                    <a href="circulation.html" class="btn-dossier">Open Circulation Desk →</a>
+                </div>
+            </div>
+            <div class="cases-list" id="dashboardBooksList"></div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
